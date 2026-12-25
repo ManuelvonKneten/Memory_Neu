@@ -1,0 +1,17 @@
+@use "home";
+
+:root {
+  --dark: #303131;
+  --light: #ffffff;
+  --yellow: #f0ea6e;
+  --yellow-hover: #fff989;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Almarai", sans-serif;
+}
