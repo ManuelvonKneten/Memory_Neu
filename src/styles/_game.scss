@@ -1,0 +1,56 @@
+.game {
+  --ratio: 1;
+  min-height: 100svh;
+  display: flow-root;
+  background: #fff;
+
+  &.code-vibes { background: var(--dark); }
+  &.gaming { background: #294f60; --ratio: 7 / 8; }
+  &.da-projects { --ratio: 6 / 5; }
+  &.gaming img { filter: drop-shadow(6px 6px 6px rgb(0 0 0 / 55%)); }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0.5rem;
+  width: calc(100% - 2rem);
+  max-width: 47rem;
+  margin: clamp(1.5rem, 5vw, 3.375rem) auto 0;
+
+  &.small {
+    gap: 1rem;
+    max-width: 33rem;
+  }
+}
+
+.card {
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  display: block;
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    backface-visibility: hidden;
+  }
+}
+
+.card-front,
+.card.is-flipped .card-inner {
+  transform: rotateX(180deg);
+}
