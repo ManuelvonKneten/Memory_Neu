@@ -1,0 +1,116 @@
+
+.settings {
+  max-width: 1440px;
+  min-height: 100svh;
+  margin: auto;
+  padding: 3rem clamp(1rem, 8vw, 4rem);
+}
+
+.settings-header {
+  width: max-content;
+  margin-bottom: 3rem;
+
+  h1 {
+    margin: 0;
+    padding-left: 20px;
+    font-family: "Red Rose", serif;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+#settings-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 3rem;
+  align-items: start;
+}
+
+.settings-options {
+  display: grid;
+  gap: 2.5rem;
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    font-weight: 700;
+
+    img {
+      vertical-align: middle;
+    }
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0 1rem;
+    cursor: pointer;
+
+    &:hover,
+    &:has(:checked) {
+      font-weight: 700;
+    }
+
+    &:hover::after,
+    &:has(:checked)::after {
+      content: "";
+      width: 50px;
+      height: 18px;
+      background: url("../assets/icons/line3.svg") center / contain no-repeat;
+    }
+  }
+
+  input {
+    accent-color: var(--dark);
+  }
+}
+
+.settings-side {
+  display: grid;
+  gap: 1.5rem;
+
+  #preview {
+    width: 100%;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  background: #f5f5f5;
+  font-size: 0.875rem;
+  text-align: center;
+
+  img {
+    width: 12px;
+    height: 4em;
+    object-fit: contain;
+  }
+}
+
+#start-button {
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: var(--yellow);
+  font: 700 1rem "Almarai", sans-serif;
+  cursor: pointer;
+
+  img {
+    vertical-align: middle;
+  }
+
+  &:disabled {
+    background: #dbdbd6;
+    color: #a3a1a1;
+    cursor: not-allowed;
+  }
+}
